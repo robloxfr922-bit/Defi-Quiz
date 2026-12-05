@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Défi des 1% — Quiz Pièges & Logique</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #131b2e;
+      --card-light: #1c2742;
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.35);
+      --gold: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #17203a 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: auto 0;
+    }
+
+    .ad-banner {
+      width: 100%;
+      max-width: 460px;
+      min-height: 54px;
+      background: rgba(19, 27, 46, 0.8);
+      border: 1px dashed #334155;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid #24314f;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vip-pill {
+      font-size: 0.72rem;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111827;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .coins-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--gold);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #24314f;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      width: 100%;
+      background: var(--card-light);
+      border: 1px solid #2e3d63;
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.1s ease, border-color 0.2s ease;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .mode-btn.vip-locked {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(19, 27, 46, 1));
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .mode-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+
+    .mode-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .mode-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      white-space: nowrap;
+      margin-left: 10px;
+    }
+
+    .mode-tag.gold {
+      background: var(--gold);
+      color: #111827;
+    }
+
+    .best-score-bar {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #24314f;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Quiz screen */
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .timer-badge {
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(245, 158, 11, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #24314f;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #818cf8);
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      background: #0d1322;
+      border: 2px solid #263354;
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #16213e;
+    }
+
+    .opt-btn.correct {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--success);
+      color: #6ee7b7;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .explanation-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(99, 102, 241, 0.12);
+      border-left: 3px solid var(--accent);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+
+    .quiz-footer {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111827;
+    }
+
+    .btn-ghost {
+      background: #24314f;
+      color: var(--text);
+    }
+
+    .btn-hint {
+      flex: 1;
+      background: #1e293b;
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 0.88rem;
+    }
+
+    .btn-next {
+      flex: 1.2;
+    }
+
+    /* Result screen */
+    .percentile-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .stat-card {
+      background: #0d1322;
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #24314f;
+    }
+
+    .stat-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .monetize-card {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .monetize-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: var(--gold);
+    }
+
+    .monetize-card p {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .affiliate-card {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #0d1322;
+      border: 1px solid #24314f;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+
+    .affiliate-card a {
+      color: #93c5fd;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-box {
+      background: var(--card);
+      border: 1px solid #2e3d63;
+      border-radius: 18px;
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+    }
+
+    .input-code {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #090d16;
+      color: white;
+      font-size: 1rem;
+      text-align: center;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 12px 0 8px 0;
+    }
+
+    .error-txt {
+      color: var(--danger);
+      font-size: 0.82rem;
+      min-height: 18px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ad-banner" id="adTop">
+    Emplacement Bannière Pub Haut (AdSense / AdMob — masqué pour les VIP)
+  </div>
+
+  <div class="wrapper">
+    <div class="topbar">
+      <div class="logo">
+        <span>⚡ Défi des 1%</span>
+        <span class="vip-pill hidden" id="vipBadge">VIP</span>
+      </div>
+      <div class="coins-box">
+        <span>🪙</span>
+        <span id="coinsDisplay">60</span>
+      </div>
+    </div>
+
+    <!-- ACCUEIL -->
+    <div class="card" id="homeScreen">
+      <h1>Peux-tu battre 95 % des joueurs ?</h1>
+      <p class="subtitle">
+        Attention aux pièges : lis bien chaque question avant la fin du chrono de 15 secondes.
+      </p>
+
+      <div class="mode-list">
+        <button class="mode-btn" data-mode="traps">
+          <div>
+            <div class="mode-title">🔥 Mode Viral : Questions Pièges</div>
+            <div class="mode-desc">10 questions où l'intuition trompe</div>
+          </div>
+          <span class="mode-tag">Gratuit</span>
+        </button>
+
+        <button class="mode-btn" data-mode="logic">
+          <div>
+            <div class="mode-title">🧠 Mode Élite : Logique & Culture</div>
+            <div class="mode-desc">10 questions corsées chronométrées</div>
+          </div>
+          <span class="mode-tag">Gratuit</span>
+        </button>
+
+        <button class="mode-btn vip-locked" id="vipModeBtn" data-mode="vip">
+          <div>
+            <div class="mode-title">👑 Mode VIP : Niveau Extrême</div>
+            <div class="mode-desc">Questions bonus + Zéro pub</div>
+          </div>
+          <span class="mode-tag gold" id="vipTag">🔒 2,99 €</span>
+        </button>
+      </div>
+
+      <div class="best-score-bar">
+        <span>Meilleur score : <strong id="bestScoreDisplay">0 / 10</strong></span>
+        <span>Indices 50/50 dispo : <strong id="hintsAvail">3</strong></span>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="card hidden" id="quizScreen">
+      <div class="quiz-top">
+        <span id="qProgressText">Question 1 / 10</span>
+        <span class="timer-badge">⏱️ <span id="timerText">15</span>s</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+
+      <div class="question-text" id="questionText">...</div>
+      <div class="options" id="optionsBox"></div>
+
+      <div class="explanation-box hidden" id="explanationBox"></div>
+
+      <div class="quiz-footer">
+        <button class="btn btn-hint" id="hintBtn">💡 50/50 (20 🪙)</button>
+        <button class="btn btn-primary btn-next hidden" id="nextBtn">Suivant →</button>
+      </div>
+    </div>
+
+    <!-- RÉSULTATS -->
+    <div class="card hidden" id="resultScreen">
+      <div class="percentile-badge" id="percentileBadge">Top 15 % des joueurs</div>
+      <h1 id="resultTitle">Partie terminée !</h1>
+      <p class="subtitle" id="resultSub">Voici ton bilan sur cette session.</p>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num" id="finalScoreText">0 / 10</div>
+          <div class="stat-lbl">Bonnes réponses</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="finalCoinsText">+0 🪙</div>
+          <div class="stat-lbl">Pièces gagnées</div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-primary" id="replayBtn">Rejouer</button>
+        <button class="btn btn-ghost" id="homeBtn">Menu</button>
+      </div>
+
+      <button class="btn btn-ghost" id="shareBtn" style="margin-top: 10px;">
+        📲 Défier un ami / Copier mon score
+      </button>
+
+      <!-- BLOC MONÉTISATION VIP -->
+      <div class="monetize-card" id="resultVipUpsell">
+        <h3>👑 Passe au niveau VIP (2,99 €)</h3>
+        <p>
+          Débloque le Mode Extrême, supprime toutes les bannières pub et reçois +200 pièces bonus.
+        </p>
+        <button class="btn btn-gold" id="openVipFromResult">Débloquer l'accès VIP</button>
+      </div>
+
+      <!-- BLOC AFFILIATION -->
+      <div class="affiliate-card">
+        <div>🎁 <strong>Tu aimes les jeux de quiz ?</strong></div>
+        <a id="affiliateLink" href="#" target="_blank" rel="noopener noreferrer">
+          Découvrir le meilleur jeu de culture générale entre amis →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ad-banner" id="adBottom">
+    Emplacement Bannière Pub Bas (AdSense / AdMob — masqué pour les VIP)
+  </div>
+
+  <!-- MODAL VIP / PAIEMENT -->
+  <div class="modal-bg hidden" id="vipModal">
+    <div class="modal-box">
+      <h2 style="margin-bottom: 8px;">👑 Débloquer le Mode VIP</h2>
+      <p style="font-size: 0.88rem; color: var(--muted); line-height: 1.45; margin-bottom: 14px;">
+        1. Clique sur le bouton ci-dessous pour obtenir ton accès VIP (2,99 €).<br />
+        2. Entre le code secret reçu juste après le paiement :
+      </p>
+
+      <a class="btn btn-gold" id="payLinkBtn" href="#" target="_blank" rel="noopener noreferrer">
+        💳 Payer 2,99 € et recevoir le code
+      </a>
+
+      <input
+        type="text"
+        id="vipCodeInput"
+        class="input-code"
+        placeholder="CODE VIP"
+        autocomplete="off"
+      />
+      <div class="error-txt" id="vipError"></div>
+
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-ghost" id="closeVipModal">Fermer</button>
+        <button class="btn btn-primary" id="validateVipBtn">Valider</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // 1. CONFIGURATION À PERSONNALISER AVANT DE METTRE EN LIGNE
+    // ============================================================
+    const CONFIG = {
+      // Remplace par ton lien Gumroad, Ko-fi ou Stripe Payment Link :
+      PAYMENT_LINK: "https://ko-fi.com/TON-COMPTE",
+      // Remplace par ton lien affilié (Amazon Partenaires ou autre) :
+      AFFILIATE_LINK: "https://www.amazon.fr/?tag=TON-TAG-AFFILIE",
+      // Change ce code et donne-le automatiquement après achat sur Gumroad/Ko-fi :
+      VIP_SECRET_CODE: "ELITE2026"
+    };
+
+    const QUESTION_BANK = {
+      traps: [
+        {
+          q: "Quelle est la couleur d'une « boîte noire » d'avion ?",
+          opts: ["Noire", "Orange vif", "Grise", "Bleue"],
+          ans: 1,
+          exp: "Elle est peinte en orange vif avec des bandes réfléchissantes pour être retrouvée facilement."
+        },
+        {
+          q: "Combien de mois dans une année comptent au moins 28 jours ?",
+          opts: ["1 seul (février)", "6 mois", "11 mois", "Les 12 mois"],
+          ans: 3,
+          exp: "Piège classique : tous les mois de l'année ont au moins 28 jours !"
+        },
+        {
+          q: "Un train électrique file vers le nord à 100 km/h et le vent souffle à l'ouest. Où va la fumée ?",
+          opts: ["Vers le sud-ouest", "Vers l'ouest", "Vers l'est", "Il n'y a pas de fumée"],
+          ans: 3,
+          exp: "Un train électrique ne produit pas de fumée."
+        },
+        {
+          q: "Quel pays possède le plus grand nombre de fuseaux horaires (outre-mer inclus) ?",
+          opts: ["La Russie", "Les États-Unis", "La France", "Le Canada"],
+          ans: 2,
+          exp: "Grâce à ses territoires d'outre-mer, la France couvre 12 fuseaux horaires, record mondial."
+        },
+        {
+          q: "En quelle année la Tour Eiffel a-t-elle été inaugurée ?",
+          opts: ["1789", "1889", "1900", "1914"],
+          ans: 1,
+          exp: "Elle a été inaugurée en 1889 pour le centenaire de la Révolution française."
+        },
+        {
+          q: "Quel est le seul mammifère capable de voler activement ?",
+          opts: ["L'écureuil volant", "La chauve-souris", "Le lémurien volant", "Le phalanger"],
+          ans: 1,
+          exp: "Les autres ne font que planer. La chauve-souris pratique un vrai vol battu."
+        },
+        {
+          q: "Qu'est-ce qui pèse le plus lourd : 1 kg de plomb ou 1 kg de plumes ?",
+          opts: ["1 kg de plomb", "1 kg de plumes", "Exactement le même poids", "Selon l'altitude"],
+          ans: 2,
+          exp: "1 kilo reste toujours 1 kilo, peu importe la matière."
+        },
+        {
+          q: "Sur quelle planète une journée (rotation) dure-t-elle plus longtemps que son année ?",
+          opts: ["Mercure", "Vénus", "Mars", "Jupiter"],
+          ans: 1,
+          exp: "Vénus met ~243 jours terrestres pour tourner sur elle-même contre ~225 jours pour faire le tour du Soleil."
+        },
+        {
+          q: "Quelle est la capitale du Brésil ?",
+          opts: ["Rio de Janeiro", "São Paulo", "Brasilia", "Salvador"],
+          ans: 2,
+          exp: "Brasilia est devenue la capitale en 1960 à la place de Rio de Janeiro."
+        },
+        {
+          q: "De quel animal provient le vrai « catgut » utilisé autrefois pour les cordes de raquettes ?",
+          opts: ["Le chat", "Le mouton (ou bœuf)", "Le cheval", "Le requin"],
+          ans: 1,
+          exp: "Malgré le mot anglais 'cat', il s'agit de boyaux de mouton ou de bovin, jamais de chat."
+        }
+      ],
+      logic: [
+        {
+          q: "Si 5 machines mettent 5 min pour faire 5 objets, combien de temps mettent 100 machines pour faire 100 objets ?",
+          opts: ["1 minute", "5 minutes", "20 minutes", "100 minutes"],
+          ans: 1,
+          exp: "Chaque machine fabrique 1 objet en 5 minutes. 100 machines en parallèle mettent donc 5 minutes."
+        },
+        {
+          q: "Une balle et une raquette coûtent 1,10 €. La raquette coûte 1 € de plus que la balle. Prix de la balle ?",
+          opts: ["0,10 €", "0,05 €", "0,15 €", "0,01 €"],
+          ans: 1,
+          exp: "Si la balle coûte 0,05 €, la raquette coûte 1,05 €. Total : 1,10 € !"
+        },
+        {
+          q: "Quel est l'élément chimique le plus abondant dans l'Univers ?",
+          opts: ["L'oxygène", "Le carbone", "L'hydrogène", "L'azote"],
+          ans: 2,
+          exp: "L'hydrogène représente environ 75 % de la matière ordinaire de l'Univers."
+        },
+        {
+          q: "Quel détroit sépare l'Espagne du Maroc ?",
+          opts: ["Le Bosphore", "Gibraltar", "Ormuz", "Béring"],
+          ans: 1,
+          exp: "Le détroit de Gibraltar ne mesure qu'environ 14 km de large à son point le plus étroit."
+        },
+        {
+          q: "Combien d'os compte environ un corps humain adulte ?",
+          opts: ["106", "206", "306", "406"],
+          ans: 1,
+          exp: "Un adulte possède 206 os (contre environ 270 à la naissance, qui fusionnent en grandissant)."
+        },
+        {
+          q: "Qui a peint « La Persistance de la mémoire » (les montres molles) ?",
+          opts: ["Pablo Picasso", "René Magritte", "Salvador Dalí", "Joan Miró"],
+          ans: 2,
+          exp: "Ce tableau surréaliste célèbre a été peint par Salvador Dalí en 1931."
+        },
+        {
+          q: "Quel est le plus long fleuve d'Europe ?",
+          opts: ["Le Danube", "La Volga", "Le Rhin", "La Loire"],
+          ans: 1,
+          exp: "La Volga mesure environ 3 530 km et traverse la Russie."
+        },
+        {
+          q: "Dans la mythologie grecque, qui est le dieu des mers et des océans ?",
+          opts: ["Zeus", "Hadès", "Poséidon", "Arès"],
+          ans: 2,
+          exp: "Poséidon règne sur les mers avec son trident."
+        },
+        {
+          q: "Qui a déposé le brevet du téléphone en 1876 ?",
+          opts: ["Thomas Edison", "Nikola Tesla", "Alexander Graham Bell", "Guglielmo Marconi"],
+          ans: 2,
+          exp: "Alexander Graham Bell a obtenu ce brevet historique en mars 1876."
+        },
+        {
+          q: "Quel pays a accordé en premier le droit de vote aux femmes à l'échelle nationale (1893) ?",
+          opts: ["La France", "Les États-Unis", "La Nouvelle-Zélande", "La Suède"],
+          ans: 2,
+          exp: "La Nouvelle-Zélande fut pionnière dès 1893 (la France en 1944)."
+        }
+      ],
+      vip: [
+        {
+          q: "Quel pays possède un drapeau qui n'est ni rectangulaire ni carré ?",
+          opts: ["Le Bhoutan", "Le Népal", "Le Sri Lanka", "La Suisse"],
+          ans: 1,
+          exp: "Le drapeau du Népal est constitué de deux triangles superposés."
+        },
+        {
+          q: "Quelle lettre n'apparaît dans aucun nom d'État américain ?",
+          opts: ["X", "Z", "Q", "J"],
+          ans: 2,
+          exp: "On trouve X (Texas), Z (Arizona) et J (New Jersey), mais jamais la lettre Q."
+        },
+        {
+          q: "Sur quelle planète se trouve Olympus Mons, le plus grand volcan du système solaire ?",
+          opts: ["Vénus", "Mars", "Mercure", "Saturne"],
+          ans: 1,
+          exp: "Olympus Mons culmine à plus de 21 km d'altitude sur Mars."
+        },
+        {
+          q: "Quel est le plus petit os du corps humain ?",
+          opts: ["La phalange", "L'étrier", "Le coccyx", "La rotule"],
+          ans: 1,
+          exp: "L'étrier, situé dans l'oreille moyenne, mesure environ 3 millimètres."
+        },
+        {
+          q: "Que signifie l'acronyme « HTTP » sur le web ?",
+          opts: [
+            "HyperText Transfer Protocol",
+            "High Tech Transmission Process",
+            "Hyperlink Text Tracking Program",
+            "Host Transfer Terminal Protocol"
+          ],
+          ans: 0,
+          exp: "HyperText Transfer Protocol permet les échanges entre navigateurs et serveurs web."
+        }
+      ]
+    };
+
+    // État du jeu
+    let coins = 60;
+    let bestScore = 0;
+    let isVip = false;
+    let activeQuestions = [];
+    let currentMode = "traps";
+    let qIndex = 0;
+    let score = 0;
+    let sessionCoins = 0;
+    let timer = null;
+    let timeLeft = 15;
+    let answered = false;
+    let usedHint = false;
+
+    try {
+      const c = localStorage.getItem("defi1_coins");
+      const b = localStorage.getItem("defi1_best");
+      const v = localStorage.getItem("defi1_vip");
+      if (c !== null) coins = parseInt(c, 10) || 60;
+      if (b !== null) bestScore = parseInt(b, 10) || 0;
+      if (v === "true") isVip = true;
+    } catch (e) {}
+
+    // DOM
+    const homeScreen = document.getElementById("homeScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const vipModal = document.getElementById("vipModal");
+    const coinsDisplay = document.getElementById("coinsDisplay");
+    const hintsAvail = document.getElementById("hintsAvail");
+    const bestScoreDisplay = document.getElementById("bestScoreDisplay");
+    const vipBadge = document.getElementById("vipBadge");
+    const vipModeBtn = document.getElementById("vipModeBtn");
+    const vipTag = document.getElementById("vipTag");
+    const resultVipUpsell = document.getElementById("resultVipUpsell");
+    const adTop = document.getElementById("adTop");
+    const adBottom = document.getElementById("adBottom");
+
+    document.getElementById("payLinkBtn").href = CONFIG.PAYMENT_LINK;
+    document.getElementById("affiliateLink").href = CONFIG.AFFILIATE_LINK;
+
+    function saveState() {
+      try {
+        localStorage.setItem("defi1_coins", String(coins));
+        localStorage.setItem("defi1_best", String(bestScore));
+        localStorage.setItem("defi1_vip", String(isVip));
+      } catch (e) {}
+    }
+
+    function syncUI() {
+      coinsDisplay.textContent = coins;
+      hintsAvail.textContent = Math.floor(coins / 20);
+      bestScoreDisplay.textContent = `${bestScore} / 10`;
+
+      if (isVip) {
+        vipBadge.classList.remove("hidden");
+        vipModeBtn.classList.remove("vip-locked");
+        vipTag.textContent = "Débloqué";
+        vipTag.classList.remove("gold");
+        resultVipUpsell.classList.add("hidden");
+        adTop.classList.add("hidden");
+        adBottom.classList.add("hidden");
+      }
+    }
+
+    function startMode(mode) {
+      if (mode === "vip" && !isVip) {
+        openVipModal();
+        return;
+      }
+
+      currentMode = mode;
+      activeQuestions = QUESTION_BANK[mode];
+      qIndex = 0;
+      score = 0;
+      sessionCoins = 0;
+
+      homeScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      usedHint = false;
+      const q = activeQuestions[qIndex];
+
+      document.getElementById("qProgressText").textContent =
+        `Question ${qIndex + 1} / ${activeQuestions.length}`;
+      document.getElementById("progressBar").style.width =
+        `${(qIndex / activeQuestions.length) * 100}%`;
+      document.getElementById("questionText").textContent = q.q;
+
+      const expBox = document.getElementById("explanationBox");
+      expBox.classList.add("hidden");
+      expBox.textContent = "";
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.classList.add("hidden");
+
+      const hintBtn = document.getElementById("hintBtn");
+      hintBtn.disabled = coins < 20;
+      hintBtn.style.opacity = coins < 20 ? "0.45" : "1";
+
+      const optionsBox = document.getElementById("optionsBox");
+      optionsBox.innerHTML = "";
+
+      q.opts.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = optText;
+        btn.addEventListener("click", () => handleAnswer(idx, btn));
+        optionsBox.appendChild(btn);
+      });
+
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      timeLeft = 15;
+      const timerText = document.getElementById("timerText");
+      timerText.textContent = timeLeft;
+
+      timer = setInterval(() => {
+        timeLeft--;
+        timerText.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function showExplanation(text) {
+      const expBox = document.getElementById("explanationBox");
+      expBox.textContent = `💡 ${text}`;
+      expBox.classList.remove("hidden");
+    }
+
+    function handleAnswer(selectedIdx, btn) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timer);
+
+      const q = activeQuestions[qIndex];
+      const allBtns = document.querySelectorAll("#optionsBox .opt-btn");
+      allBtns.forEach(b => (b.disabled = true));
+
+      if (selectedIdx === q.ans) {
+        btn.classList.add("correct");
+        score++;
+        coins += 10;
+        sessionCoins += 10;
+        saveState();
+        syncUI();
+      } else {
+        btn.classList.add("wrong");
+        allBtns[q.ans].classList.add("correct");
+      }
+
+      showExplanation(q.exp);
+      document.getElementById("hintBtn").disabled = true;
+      document.getElementById("nextBtn").classList.remove("hidden");
+    }
+
+    function handleTimeout() {
+      if (answered) return;
+      answered = true;
+      const q = activeQuestions[qIndex];
+      const allBtns = document.querySelectorAll("#optionsBox .opt-btn");
+      allBtns.forEach(b => (b.disabled = true));
+      allBtns[q.ans].classList.add("correct");
+
+      showExplanation(`Temps écoulé ! ${q.exp}`);
+      document.getElementById("hintBtn").disabled = true;
+      document.getElementById("nextBtn").classList.remove("hidden");
+    }
+
+    document.getElementById("hintBtn").addEventListener("click", () => {
+      if (answered || usedHint || coins < 20) return;
+      coins -= 20;
+      usedHint = true;
+      saveState();
+      syncUI();
+
+      const hintBtn = document.getElementById("hintBtn");
+      hintBtn.disabled = true;
+      hintBtn.style.opacity = "0.45";
+
+      const q = activeQuestions[qIndex];
+      const allBtns = Array.from(document.querySelectorAll("#optionsBox .opt-btn"));
+      const wrongIdx = q.opts.map((_, i) => i).filter(i => i !== q.ans);
+      wrongIdx.sort(() => Math.random() - 0.5);
+      wrongIdx.slice(0, 2).forEach(i => {
+        allBtns[i].disabled = true;
+        allBtns[i].style.opacity = "0.25";
+      });
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      qIndex++;
+      if (qIndex < activeQuestions.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    function showResults() {
+      clearInterval(timer);
+      document.getElementById("progressBar").style.width = "100%";
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      const total = activeQuestions.length;
+      const ratio = score / total;
+
+      if (total === 10 && score > bestScore) {
+        bestScore = score;
+        saveState();
+        syncUI();
+      }
+
+      document.getElementById("finalScoreText").textContent = `${score} / ${total}`;
+      document.getElementById("finalCoinsText").textContent = `+${sessionCoins} 🪙`;
+
+      const badge = document.getElementById("percentileBadge");
+      const title = document.getElementById("resultTitle");
+      if (ratio >= 0.9) {
+        badge.textContent = "🏆 Top 1 % des joueurs";
+        title.textContent = "Génie absolu !";
+      } else if (ratio >= 0.7) {
+        badge.textContent = "🔥 Top 15 % des joueurs";
+        title.textContent = "Très solide !";
+      } else if (ratio >= 0.5) {
+        badge.textContent = "⚡ Top 45 % des joueurs";
+        title.textContent = "Pas mal, mais attention aux pièges !";
+      } else {
+        badge.textContent = "😅 Piégé par le chrono";
+        title.textContent = "Retente ta chance !";
+      }
+    }
+
+    // VIP Modal
+    function openVipModal() {
+      document.getElementById("vipError").textContent = "";
+      document.getElementById("vipCodeInput").value = "";
+      vipModal.classList.remove("hidden");
+    }
+
+    document.getElementById("openVipFromResult").addEventListener("click", openVipModal);
+    document.getElementById("closeVipModal").addEventListener("click", () => {
+      vipModal.classList.add("hidden");
+    });
+
+    document.getElementById("validateVipBtn").addEventListener("click", () => {
+      const entered = document.getElementById("vipCodeInput").value.trim().toUpperCase();
+      if (entered === CONFIG.VIP_SECRET_CODE.toUpperCase()) {
+        isVip = true;
+        coins += 200;
+        saveState();
+        syncUI();
+        vipModal.classList.add("hidden");
+        alert("🎉 Mode VIP débloqué + 200 pièces ajoutées !");
+      } else {
+        document.getElementById("vipError").textContent = "Code invalide. Vérifie le code reçu après paiement.";
+      }
+    });
+
+    // Navigation
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => startMode(btn.dataset.mode));
+    });
+
+    document.getElementById("replayBtn").addEventListener("click", () => startMode(currentMode));
+    document.getElementById("homeBtn").addEventListener("click", () => {
+      clearInterval(timer);
+      resultScreen.classList.add("hidden");
+      homeScreen.classList.remove("hidden");
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", () => {
+      const text = `J'ai fait ${score}/${activeQuestions.length} sur Le Défi des 1% ! Essaie de me battre ici : ${window.location.href}`;
+      if (navigator.share) {
+        navigator.share({ title: "Le Défi des 1%", text });
+      } else {
+        navigator.clipboard?.writeText(text);
+        alert("Message copié ! Colle-le à tes amis.");
+      }
+    });
+
+    syncUI();
+  </script>
+</body>
+</html>
