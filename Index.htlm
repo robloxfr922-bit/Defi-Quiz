@@ -615,7 +615,7 @@
     // ============================================================
     const CONFIG = {
       // Remplace par ton lien Gumroad, Ko-fi ou Stripe Payment Link :
-      PAYMENT_LINK: "https://ko-fi.com/TON-COMPTE",
+      PAYMENT_LINK: "https://ko-fi.com/TON-COMPTE",PAYMENT_LINK: "https://ko-fi.com/sihemzaidi",
       // Remplace par ton lien affilié (Amazon Partenaires ou autre) :
       AFFILIATE_LINK: "https://www.amazon.fr/?tag=TON-TAG-AFFILIE",
       // Change ce code et donne-le automatiquement après achat sur Gumroad/Ko-fi :
